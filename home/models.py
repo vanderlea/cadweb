@@ -30,6 +30,7 @@ class Pedido(models.Model):
         return self.quantidade * self.produto.preco
 
     def __str__(self):
-        return f"Pedido #{self.id} - {self.cliente.nome}"
+         return f"Pedido #{self.pk} - {self.cliente.nome}"
+     
     
     
