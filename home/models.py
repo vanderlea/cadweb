@@ -16,10 +16,20 @@ class Cliente(models.Model):
     telefone = models.CharField(max_length=15)
     email = models.EmailField(max_length=100)
     cep = models.CharField(max_length=9)
-
-    
-
     def __str__(self):
         return self.nome
+    
+class Pedido(models.Model):
+    cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
+    produto = models.ForeignKey(Produto, on_delete=models.CASCADE)
+    quantidade = models.IntegerField(default=1)
+    data_pedido = models.DateTimeField(auto_now_add=True)
+
+    @property
+    def total(self):
+        return self.quantidade * self.produto.preco
+
+    def __str__(self):
+        return f"Pedido #{self.id} - {self.cliente.nome}"
     
     
