@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Listagem de Categoria {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <div class="mb-3">
+        <a href="{% url 'form_categoria' %}" class="btn btn-primary">Nova Categoria</a>
+        <a href="{% url 'categoria' %}" class="btn btn-primary">Recarregar</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Descrição</th>
+                <th>Ordem</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in lista %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.ordem }}</td>
+                <td>
+                    <button type="button" class="btn btn-info text-white" onclick="location='{% url "detalhes_categoria" item.id %}'">Detalhes</button>
+                    <button type="button" class="btn btn-warning" onclick="location='{% url "editar_categoria" item.id %}'">Alterar</button>
+                    <button type="button" class="btn btn-danger" onclick="location='{% url "remover_categoria" item.id %}'">Excluir</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center">Nenhuma categoria cadastrada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock conteudo %}
