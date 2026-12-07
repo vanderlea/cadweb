@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Detalhes do Pedido {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <div class="mb-3">
+        <label class="form-label">ID:</label>
+        <input type="text" class="form-control" value="{{ pedido.id }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Cliente:</label>
+        <input type="text" class="form-control" value="{{ pedido.cliente }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Produto:</label>
+        <input type="text" class="form-control" value="{{ pedido.produto }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Quantidade:</label>
+        <input type="text" class="form-control" value="{{ pedido.quantidade }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Valor Total:</label>
+        <input type="text" class="form-control" value="R$ {{ pedido.total|floatformat:2 }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Data do Pedido:</label>
+        <input type="text" class="form-control" value="{{ pedido.data_pedido|date:'d/m/Y H:i' }}" readonly>
+    </div>
+    <a href="{% url 'pedido' %}" class="btn btn-secondary">Voltar</a>

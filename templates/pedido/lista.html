@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Listagem de Pedidos {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <div class="mb-3">
+        <a href="{% url 'form_pedido' %}" class="btn btn-primary">Novo Pedido</a>
+        <a href="{% url 'pedido' %}" class="btn btn-primary">Recarregar</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Produto</th>
+                <th>Qtd</th>
+                <th>Total</th>
+                <th>Data</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in lista %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.cliente }}</td>
+                <td>{{ item.produto }}</td>
+                <td>{{ item.quantidade }}</td>
+                <td>R$ {{ item.total|floatformat:2 }}</td>
+                <td>{{ item.data_pedido|date:"d/m/Y H:i" }}</td>
+                <td>
+                    <button type="button" class="btn btn-info text-white" onclick="location='{% url "detalhes_pedido" item.id %}'">Detalhes</button>
+                    <button type="button" class="btn btn-warning" onclick="location='{% url "editar_pedido" item.id %}'">Alterar</button>
+                    <button type="button" class="btn btn-danger" onclick="location='{% url "remover_pedido" item.id %}'">Excluir</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">Nenhum pedido cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock conteudo %}
