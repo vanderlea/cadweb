@@ -67,4 +67,20 @@ class ClienteForm(forms.ModelForm):
         if cpf and len(cpf) < 14:
             raise forms.ValidationError("Informe o CPF completo (000.000.000-00).")
         return cpf
+    
+    class PedidoForm(forms.ModelForm):
+    class Meta:
+        model = Pedido
+        fields = ['cliente', 'produto', 'quantidade']
+        widgets = {
+            'cliente': forms.Select(attrs={'class': 'form-select'}),
+            'produto': forms.Select(attrs={'class': 'form-select'}),
+            'quantidade': forms.NumberInput(attrs={'class': 'inteiro form-control', 'min': '1'}),
+        }
+
+    def clean_quantidade(self):
+        quantidade = self.cleaned_data.get('quantidade')
+        if quantidade is not None and quantidade <= 0:
+            raise forms.ValidationError("A quantidade deve ser maior que zero.")
+        return quantidade
        
