@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Listagem de Clientes {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <div class="mb-3">
+        <a href="{% url 'form_cliente' %}" class="btn btn-primary">Novo Cliente</a>
+        <a href="{% url 'cliente' %}" class="btn btn-primary">Recarregar</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Telefone</th>
+                <th>E-mail</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in lista %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.nome }}</td>
+                <td>{{ item.cpf }}</td>
+                <td>{{ item.telefone }}</td>
+                <td>{{ item.email }}</td>
+                <td>
+                    <button type="button" class="btn btn-info text-white" onclick="location='{% url "detalhes_cliente" item.id %}'">Detalhes</button>
+                    <button type="button" class="btn btn-warning" onclick="location='{% url "editar_cliente" item.id %}'">Alterar</button>
+                    <button type="button" class="btn btn-danger" onclick="location='{% url "remover_cliente" item.id %}'">Excluir</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">Nenhum cliente cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock conteudo %}

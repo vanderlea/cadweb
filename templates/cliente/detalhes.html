@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Detalhes do Cliente {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <div class="mb-3">
+        <label class="form-label">ID:</label>
+        <input type="text" class="form-control" value="{{ cliente.id }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nome:</label>
+        <input type="text" class="form-control" value="{{ cliente.nome }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">CPF:</label>
+        <input type="text" class="form-control" value="{{ cliente.cpf }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Telefone:</label>
+        <input type="text" class="form-control" value="{{ cliente.telefone }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">E-mail:</label>
+        <input type="text" class="form-control" value="{{ cliente.email }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">CEP:</label>
+        <input type="text" class="form-control" value="{{ cliente.cep }}" readonly>
+    </div>
+    <a href="{% url 'cliente' %}" class="btn btn-secondary">Voltar</a>
+    {% endblock conteudo %}
+    

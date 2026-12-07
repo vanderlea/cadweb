@@ -43,4 +43,28 @@ class ProdutoForm(forms.ModelForm):
         if preco is not None and preco <= 0:
             raise forms.ValidationError("O preço deve ser maior que zero.")
         return preco
-        
+ 
+class ClienteForm(forms.ModelForm):
+    class Meta:
+        model = Cliente
+        fields = ['nome', 'cpf', 'telefone', 'email', 'cep']
+        widgets = {
+            'nome': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nome completo'}),
+            'cpf': forms.TextInput(attrs={'class': 'cpf form-control', 'placeholder': '000.000.000-00'}),
+            'telefone': forms.TextInput(attrs={'class': 'telefone form-control', 'placeholder': '(00) 00000-0000'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'email@exemplo.com'}),
+            'cep': forms.TextInput(attrs={'class': 'cep form-control', 'placeholder': '00000-000'}),
+        }
+
+    def clean_nome(self):
+        nome = self.cleaned_data.get('nome')
+        if nome and len(nome) < 3:
+            raise forms.ValidationError("O nome deve ter pelo menos 3 caracteres.")
+        return nome
+
+    def clean_cpf(self):
+        cpf = self.cleaned_data.get('cpf')
+        if cpf and len(cpf) < 14:
+            raise forms.ValidationError("Informe o CPF completo (000.000.000-00).")
+        return cpf
+       
