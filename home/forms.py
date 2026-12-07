@@ -61,14 +61,15 @@ class ClienteForm(forms.ModelForm):
         if nome and len(nome) < 3:
             raise forms.ValidationError("O nome deve ter pelo menos 3 caracteres.")
         return nome
-
+    
     def clean_cpf(self):
         cpf = self.cleaned_data.get('cpf')
         if cpf and len(cpf) < 14:
             raise forms.ValidationError("Informe o CPF completo (000.000.000-00).")
         return cpf
-    
-    class PedidoForm(forms.ModelForm):
+
+
+class PedidoForm(forms.ModelForm):
     class Meta:
         model = Pedido
         fields = ['cliente', 'produto', 'quantidade']
@@ -83,4 +84,3 @@ class ClienteForm(forms.ModelForm):
         if quantidade is not None and quantidade <= 0:
             raise forms.ValidationError("A quantidade deve ser maior que zero.")
         return quantidade
-       
