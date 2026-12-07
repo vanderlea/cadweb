@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Detalhes do Produto {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <div class="mb-3">
+        <label class="form-label">ID:</label>
+        <input type="text" class="form-control" value="{{ produto.id }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Nome:</label>
+        <input type="text" class="form-control" value="{{ produto.nome }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Preço:</label>
+        <input type="text" class="form-control" value="R$ {{ produto.preco }}" readonly>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Categoria:</label>
+        <input type="text" class="form-control" value="{{ produto.categoria }}" readonly>
+    </div>
+    <a href="{% url 'produto' %}" class="btn btn-secondary">Voltar</a>
+{% endblock conteudo %}

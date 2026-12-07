@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Listagem de Produtos {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <div class="mb-3">
+        <a href="{% url 'form_produto' %}" class="btn btn-primary">Novo Produto</a>
+        <a href="{% url 'produto' %}" class="btn btn-primary">Recarregar</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Categoria</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in lista %}
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.nome }}</td>
+                <td>R$ {{ item.preco }}</td>
+                <td>{{ item.categoria }}</td>
+                <td>
+                    <button type="button" class="btn btn-info text-white" onclick="location='{% url "detalhes_produto" item.id %}'">Detalhes</button>
+                    <button type="button" class="btn btn-warning" onclick="location='{% url "editar_produto" item.id %}'">Alterar</button>
+                    <button type="button" class="btn btn-danger" onclick="location='{% url "remover_produto" item.id %}'">Excluir</button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">Nenhum produto cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock conteudo %}

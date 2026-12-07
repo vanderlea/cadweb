@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block titulo_conteudo %} Formulário de Produto {% endblock titulo_conteudo %}
+
+{% block conteudo %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary mt-4" type="submit">Salvar</button>
+        <button onclick="location='{% url 'produto' %}'" class="btn btn-secondary mt-4" type="button">Voltar</button>
+    </form>
+{% endblock conteudo %}

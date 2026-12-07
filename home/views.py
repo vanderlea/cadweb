@@ -63,3 +63,58 @@ def detalhes_categoria(request, id):
         messages.error(request, 'Registro não encontrado')
         return redirect('categoria')
     return render(request, 'categoria/detalhes.html', {'categoria': categoria})
+
+def produto(request):
+    contexto = {
+        'lista': Produto.objects.all().order_by('-id'),
+    }
+    return render(request, 'produto/lista.html', contexto)
+
+def form_produto(request):
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('produto')
+    else:
+        form = ProdutoForm()
+    return render(request, 'produto/formulario.html', {'form': form})
+
+def editar_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    if request.method == 'POST':
+        form = ProdutoForm(request.POST, instance=produto)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('produto')
+    else:
+        form = ProdutoForm(instance=produto)
+    return render(request, 'produto/formulario.html', {'form': form})
+
+def remover_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+
+    if request.method == 'POST':
+        produto.delete()
+        messages.success(request, 'Registro removido com Sucesso')
+        return redirect('produto')
+    return render(request, 'produto/confirmar_exclusao.html', {'produto': produto})
+
+def detalhes_produto(request, id):
+    try:
+        produto = Produto.objects.get(pk=id)
+    except Produto.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('produto')
+    return render(request, 'produto/detalhes.html', {'produto': produto})
