@@ -22,6 +22,10 @@ path('cliente/', views.cliente, name="cliente"),
     path('cliente/remover/<int:id>/', views.remover_cliente, name="remover_cliente"),
     path('cliente/detalhes/<int:id>/', views.detalhes_cliente, name="detalhes_cliente"),    
     
-    
+path('pedido/', views.pedido, name="pedido"),
+    path('pedido/form/', views.form_pedido, name="form_pedido"),
+    path('pedido/editar/<int:id>/', views.editar_pedido, name="editar_pedido"),
+    path('pedido/remover/<int:id>/', views.remover_pedido, name="remover_pedido"),
+    path('pedido/detalhes/<int:id>/', views.detalhes_pedido, name="detalhes_pedido"),
     
 ]

@@ -173,3 +173,59 @@ def detalhes_cliente(request, id):
         messages.error(request, 'Registro não encontrado')
         return redirect('cliente')
     return render(request, 'cliente/detalhes.html', {'cliente': cliente})
+
+
+def pedido(request):
+    contexto = {
+        'lista': Pedido.objects.all().order_by('-id'),
+    }
+    return render(request, 'pedido/lista.html', contexto)
+
+def form_pedido(request):
+    if request.method == 'POST':
+        form = PedidoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('pedido')
+    else:
+        form = PedidoForm()
+    return render(request, 'pedido/formulario.html', {'form': form})
+
+def editar_pedido(request, id):
+    try:
+        pedido = Pedido.objects.get(pk=id)
+    except Pedido.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('pedido')
+
+    if request.method == 'POST':
+        form = PedidoForm(request.POST, instance=pedido)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Operação realizada com Sucesso')
+            return redirect('pedido')
+    else:
+        form = PedidoForm(instance=pedido)
+    return render(request, 'pedido/formulario.html', {'form': form})
+
+def remover_pedido(request, id):
+    try:
+        pedido = Pedido.objects.get(pk=id)
+    except Pedido.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('pedido')
+
+    if request.method == 'POST':
+        pedido.delete()
+        messages.success(request, 'Registro removido com Sucesso')
+        return redirect('pedido')
+    return render(request, 'pedido/confirmar_exclusao.html', {'pedido': pedido})
+
+def detalhes_pedido(request, id):
+    try:
+        pedido = Pedido.objects.get(pk=id)
+    except Pedido.DoesNotExist:
+        messages.error(request, 'Registro não encontrado')
+        return redirect('pedido')
+    return render(request, 'pedido/detalhes.html', {'pedido': pedido})
