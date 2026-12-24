@@ -40,8 +40,8 @@ function loadImage(base64Image, target_canvas) {
     img.src = base64Image;
 
     img.onload = function() {
-        const canvas = document.getElementById(target_canvas);
-        const ctx = canvas.getContext('2d');
+    const canvas = document.getElementById(target_canvas);
+    const ctx = canvas.getContext('2d');
         var canvasWidth = canvas.width;
         var canvasHeight = canvas.height;
 
@@ -65,4 +65,4 @@ function loadImage(base64Image, target_canvas) {
         
         ctx.clearRect(0, 0, canvasWidth, canvasHeight);
         ctx.drawImage(img, offsetX, offsetY, newWidth, newHeight);
-    };
+    }
