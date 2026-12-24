@@ -26,7 +26,7 @@ def buscar_dados(request, app_modelo):
         return JsonResponse({'error': 'Modelo deve ter campos "id" e "nome"'}, status=400)
 
     resultados = modelo.objects.filter(nome__icontains=termo)
-    dados = [{'id': obj.id, 'nome': obj.nome} for obj in resultados]
+    dados = [{'id': getattr(obj, 'id'), 'nome': getattr(obj, 'nome')} for obj in resultados]
     return JsonResponse(dados, safe=False)
 
 
