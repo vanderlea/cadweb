@@ -6,10 +6,10 @@ from .models import Categoria, Produto, Cliente, Pedido, ItemPedido, Estoque
 from .forms import CategoriaForm, ProdutoForm, ClienteForm, PedidoForm, ItemPedidoForm, EstoqueForm
 
 def teste1(request):
-    return render(request, 'testes/teste1.html')
+    return render(request, 'teste/teste1.html')
 
 def teste2(request):
-    return render(request, 'testes/teste2.html')
+    return render(request, 'teste/teste2.html')
 
 
 def buscar_dados(request, app_modelo):
@@ -204,8 +204,15 @@ def pedido(request):
     }
     return render(request, 'pedido/lista.html', contexto)
 
+def form_pedido(request):
+    if request.method == 'POST':
+        form = PedidoForm(request.POST)
+        if form.is_valid():
+            pedido = form.save()
+            # Redireciona direto para os detalhes do pedido recém-criado
+            return redirect('detalhes_pedido', id=pedido.id)
     else:
-    form = PedidoForm()
+        form = PedidoForm()
     return render(request, 'pedido/formulario.html', {'form': form})
 
 def editar_pedido(request, id):
@@ -237,17 +244,6 @@ def remover_pedido(request, id):
         messages.success(request, 'Registro removido com Sucesso')
         return redirect('pedido')
     return render(request, 'pedido/confirmar_exclusao.html', {'pedido': pedido})
-
-def form_pedido(request):
-    if request.method == 'POST':
-        form = PedidoForm(request.POST)
-        if form.is_valid():
-            pedido = form.save()
-            # Redireciona direto para os detalhes do pedido recém-criado
-            return redirect('detalhes_pedido', id=pedido.id)
-    else:
-        form = PedidoForm()
-    return render(request, 'pedido/form.html', {'form': form})
 
 def detalhes_pedido(request, id):
     try:
@@ -283,4 +279,3 @@ def ajustar_estoque(request, id):
     else:
         form = EstoqueForm(instance=estoque)
     return render(request, 'produto/estoque.html', {'form': form})
-
