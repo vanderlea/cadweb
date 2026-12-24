@@ -1,12 +1,12 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
-{% block titulo_conteudo %} Formulário de Pedido {% endblock titulo_conteudo %}
+{% block titulo_conteudo %} Formulário de Pedidos {% endblock titulo_conteudo %}
 
 {% block conteudo %}
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button class="btn btn-primary mt-4" type="submit">Salvar</button>
-        <button onclick="location='{% url 'pedido' %}'" class="btn btn-secondary mt-4" type="button">Voltar</button>
-    </form>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+    <a href="{% url 'pedido' %}" class="btn btn-secondary btn-sm">Voltar</a>
+</form>
 {% endblock conteudo %}

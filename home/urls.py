@@ -1,8 +1,10 @@
 from django.urls import path
 from . import views
 
+
 urlpatterns = [
-    path('', views.index, name="index"),
+    path('teste1/', views.teste1, name='teste1'),
+    path('teste2/', views.teste2, name='teste2'),
     path('categoria/', views.categoria, name="categoria"),
     path('categoria/form/', views.form_categoria, name="form_categoria"),
     path('categoria/editar/<int:id>/', views.editar_categoria, name="editar_categoria"),
@@ -27,5 +29,14 @@ path('pedido/', views.pedido, name="pedido"),
     path('pedido/editar/<int:id>/', views.editar_pedido, name="editar_pedido"),
     path('pedido/remover/<int:id>/', views.remover_pedido, name="remover_pedido"),
     path('pedido/detalhes/<int:id>/', views.detalhes_pedido, name="detalhes_pedido"),
+    
+
+    path('buscar_dados/<str:app_modelo>/', views.buscar_dados, name='buscar_dados'),
+
+    
+    path('produto/detalhes/<int:id>/', views.detalhes_produto, name='detalhes_produto'),
+    path('produto/ajustar_estoque/<int:id>/', views.ajustar_estoque, name='ajustar_estoque'),
+
+    
     
 ]

@@ -1,12 +1,57 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
-{% block titulo_conteudo %} Formulário de Produto {% endblock titulo_conteudo %}
+{% block titulo_conteudo %} Formulário de Produtos {% endblock titulo_conteudo %}
 
 {% block conteudo %}
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button class="btn btn-primary mt-4" type="submit">Salvar</button>
-        <button onclick="location='{% url 'produto' %}'" class="btn btn-secondary mt-4" type="button">Voltar</button>
-    </form>
+<form method="post">
+    {% csrf_token %}
+    
+    <p>
+        <label for="id_nome">Nome do Produto:</label>
+        {{ form.nome }}
+    </p>
+
+    <p>
+        <label for="id_preco">Preço do Produto:</label>
+        {{ form.preco }}
+    </p>
+
+    <p>
+        <label for="id_categoria_nome">Categoria:</label>
+        <!-- autocomplete -->
+        <input type="text" value="{{ form.instance.categoria|default_if_none:'' }}" 
+               class="form-control autocomplete" 
+               id="id_categoria_nome" 
+               data-url="{% url 'buscar_dados' 'home.Categoria' %}" 
+               data-hidden="#id_categoria">
+    </p>
+
+    <p>
+        <label for="input_imagem">Imagem:</label>
+        <input type="file" id="input_imagem" accept="image/*" class="form-control">
+    </p>
+
+    <!-- Campos ocultos do formulário (categoria e img_base64) -->
+    {{ form.categoria }}
+    {{ form.img_base64 }}
+
+    <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+    <a href="{% url 'produto' %}" class="btn btn-secondary btn-sm">Voltar</a>
+</form>
 {% endblock conteudo %}
+
+{% block javascript %}
+<script>
+    // Converte a imagem escolhida para Base64 e salva no campo oculto #id_img_base64
+    document.getElementById('input_imagem').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('id_img_base64').value = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+{% endblock javascript %}

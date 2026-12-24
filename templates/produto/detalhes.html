@@ -1,23 +1,33 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 
 {% block titulo_conteudo %} Detalhes do Produto {% endblock titulo_conteudo %}
 
 {% block conteudo %}
-    <div class="mb-3">
-        <label class="form-label">ID:</label>
-        <input type="text" class="form-control" value="{{ produto.id }}" readonly>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Nome:</label>
-        <input type="text" class="form-control" value="{{ produto.nome }}" readonly>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Preço:</label>
-        <input type="text" class="form-control" value="R$ {{ produto.preco }}" readonly>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Categoria:</label>
-        <input type="text" class="form-control" value="{{ produto.categoria }}" readonly>
-    </div>
-    <a href="{% url 'produto' %}" class="btn btn-secondary">Voltar</a>
+<p>
+    <label>ID:</label><br>
+    <span class="form-control">{{ produto.id }}</span>
+</p>
+
+<p>
+    <label>Nome:</label><br>
+    <span class="form-control">{{ produto.nome }}</span>
+</p>
+
+<p>
+    <label>Preço R$:</label><br>
+    <span class="form-control">{{ produto.preco }}</span>
+</p>
+
+<p>
+    <label>Imagem:</label><br>
+    <span class="form-control">
+        {% if produto.img_base64 %}
+            <img src="{{ produto.img_base64 }}" width="200" height="200">
+        {% else %}
+            Sem imagem cadastrada
+        {% endif %}
+    </span>
+</p>
+
+<a href="{% url 'produto' %}" class="btn btn-secondary btn-sm">Voltar</a>
 {% endblock conteudo %}
