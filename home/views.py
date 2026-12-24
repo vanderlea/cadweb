@@ -204,15 +204,8 @@ def pedido(request):
     }
     return render(request, 'pedido/lista.html', contexto)
 
-def form_pedido(request):
-    if request.method == 'POST':
-        form = PedidoForm(request.POST)
-        if form.is_valid():
-            form.save()
-            messages.success(request, 'Operação realizada com Sucesso')
-            return redirect('pedido')
     else:
-        form = PedidoForm()
+    form = PedidoForm()
     return render(request, 'pedido/formulario.html', {'form': form})
 
 def editar_pedido(request, id):
